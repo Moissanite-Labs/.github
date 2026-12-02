@@ -21,6 +21,12 @@ Our name draws on silicon and carbon bonded in moissanite: a metaphor for differ
 
 The intended journey is **bring a problem → find a team → make and review the work → preserve the record → learn from use**. It is a target for integration, not a claim that a complete connected platform is live. Each component should also work with tools outside this ecosystem. Synmerit does not itself create companies, confer ownership, make payments, or establish legal rights.
 
+## SiliStack — open LLM research
+
+[**SiliStack**](https://github.com/Moissanite-Labs/silistack) is a research track catalogued in the [site's stack section](https://moissanite-labs.github.io/.github/stack/): thirteen public repositories across eight layers, from tokenizer contracts and lattice quantization through Lean-verified codegen, bare-metal Ampere and AVX-512 kernels, recurrent dynamics, zero-backpropagation adaptation and telemetry to flagship runtimes. It publishes a pinned [manifest](https://github.com/Moissanite-Labs/silistack/blob/main/stack_manifest.json), a dependency planner and a reproduction CLI, alongside [SiliQuant Flagships](https://huggingface.co/collections/ahrazzle/siliquant-flagships-6b09fd348ec8b911eb469008) model releases.
+
+This is a blueprint and a set of working references, not an integrated product. GPU measurements are author-local on an uncontrolled laptop (`UNCONTROLLED_LAPTOP_NOT_CLAIMED`) with gate misses disclosed in the repositories; power and energy-efficiency figures are withheld. CI reproduces the CPU, header, parity and hygiene suites. The [catalog](https://moissanite-labs.github.io/.github/stack/) carries a maturity label for each layer.
+
 ## Research and reach
 
 - [ABIOS](https://github.com/Moissanite-Labs/abios), [Tokenpage](https://github.com/Moissanite-Labs/tokenpage), [Nullmodem](https://github.com/Moissanite-Labs/nullmodem), and [Scry](https://github.com/Moissanite-Labs/scry) explore agent communication, tokenization, training, and reasoning. These are research tracks, not established general-intelligence gains.
@@ -33,4 +39,4 @@ The wider practice connects applied work at [ASKA Digital](https://digital.askac
 
 Read the repositories, question assumptions, and contribute reviewable work. Start with each project's current documentation, issues, and pull requests, or join the [organization discussions](https://github.com/orgs/Moissanite-Labs/discussions).
 
-Scope and maturity snapshot: **9 November 2026**. See the [ecosystem index](https://moissanite-labs.github.io/.github/ml/) and current repository documentation for details.
+Scope and maturity snapshot: **2 December 2026**, including SiliStack. See the [ecosystem index](https://moissanite-labs.github.io/.github/ml/) and current repository documentation for details.

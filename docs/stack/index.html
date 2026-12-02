@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090a" />
+    <title>SiliStack | Moissanite Labs</title>
+    <meta
+      name="description"
+      content="SiliStack: an open LLM research stack catalogued across eight layers and thirteen public repositories, with flagship releases, a pinned manifest, and honest verification boundaries."
+    />
+    <link rel="canonical" href="https://moissanite-labs.github.io/.github/stack/" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Moissanite Labs" />
+    <meta property="og:title" content="SiliStack | Moissanite Labs" />
+    <meta
+      property="og:description"
+      content="An open LLM research stack: 13 public repositories, 8 layers, flagship releases, and a reproducibility manifest."
+    />
+    <meta property="og:url" content="https://moissanite-labs.github.io/.github/stack/" />
+    <meta property="og:image" content="https://moissanite-labs.github.io/.github/assets/og-ml.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SiliStack: an open LLM research stack at Moissanite Labs." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SiliStack | Moissanite Labs" />
+    <meta
+      name="twitter:description"
+      content="An open LLM research stack: 13 public repositories, 8 layers, flagship releases, and a reproducibility manifest."
+    />
+    <meta name="twitter:image" content="https://moissanite-labs.github.io/.github/assets/og-ml.png" />
+    <meta name="twitter:image:alt" content="SiliStack: an open LLM research stack at Moissanite Labs." />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="../" aria-label="Moissanite Labs home"
+        ><img src="../assets/favicon.svg" width="35" height="35" alt="" /><span
+          >MOISSANITE<span class="brand-labs">LABS</span></span
+        ></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="../#mission">Mission</a><a href="../#ecosystem">Ecosystem</a
+        ><a href="#repositories">Stack</a><a href="../research/">Research</a
+        ><a href="../">Lab <span aria-hidden="true">↗</span></a
+        ><a href="https://github.com/Moissanite-Labs"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero hero--compact wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"></span> Lab / SiliStack
+          </p>
+          <h1 id="hero-title">From tokens<br />to <span>silicon.</span></h1>
+          <p class="hero-deck">An open LLM research stack.</p>
+          <p class="hero-description">
+            Thirteen public repositories across eight layers, from tokenizer
+            contracts and lattice quantization to bare-metal kernels, verified
+            codegen, and flagship runtimes. Research and working references—not
+            an integrated product.
+          </p>
+          <div class="hero-actions-wrap">
+            <div class="hero-actions">
+              <a class="button" href="#repositories"
+                >Browse the layers <span aria-hidden="true">↓</span></a
+              ><a
+                class="text-link"
+                href="https://github.com/Moissanite-Labs/silistack"
+                >Read the manifest <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="repositories" aria-labelledby="repositories-title">
+        <div class="section-heading">
+          <div class="section-label"><span>01</span> The stack</div>
+          <h2 id="repositories-title">Many layers.<br /><span>One DAG.</span></h2>
+        </div>
+        <p class="stack-intro">
+          SiliStack is the top-level blueprint: a machine-readable manifest, a
+          topological dependency planner, a host doctor, and a pinned clone-plan
+          generator. Each layer lives in its own public repository so it can be
+          read, run, or replaced on its own. The dependency graph describes how
+          the pieces are intended to compose; it is not a claim that they ship
+          as one installable system.
+        </p>
+        <div class="tablewrap">
+          <table class="stack-table">
+            <thead>
+              <tr>
+                <th scope="col">Layer</th>
+                <th scope="col">Repository</th>
+                <th scope="col">What it is</th>
+                <th scope="col">Maturity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="layer-num">01</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/silitok"
+                      >SiliTok ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Fail-closed tokenizer, BOS, and chat-template contracts;
+                  token-weighted NLL and a CPU-resident long-vocabulary
+                  embedding streamer.
+                </td>
+                <td>Early reference. Pure-Python core plus C11/C++20 headers; CPU parity suites.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">02</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/siliquant"
+                      >SiliQuant ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Lattice quantization theory, drift gauges, cliff protection,
+                  Hadamard rotations, and the <code>.slqi</code>/<code>.slgb</code>/<code>.slqw</code>
+                  wire formats.
+                </td>
+                <td>Research and local reference.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">03A</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/silikernels"
+                      >SiliKernels ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Low-register, zero-spill Ampere and AVX-512 kernels for
+                  quantized inference.
+                </td>
+                <td>Author-local GPU verification; CPU suites reproduce in CI.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">03B</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/holoemit"
+                      >HoloEmit ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Lean-verified, pure-<code>Init</code> codegen for PTX and C11
+                  bitwise kernels, with error-correction proofs.
+                </td>
+                <td>Formal-methods research. Proofs have a stated scope.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">04A</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/sililoop"
+                      >SiliLoop ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Recurrent loop dynamics, outlier guards, contraction dampers,
+                  halting, and a MoE cache core.
+                </td>
+                <td>Local reference with three-mode isolated CPU checks.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">04B</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/holosphere"
+                      >HoloSphere ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  An SU(2) geometric transformer, quaternion transport, and
+                  Lean formalizations, with published model releases.
+                </td>
+                <td>Research. Some preregistered targets were missed and are disclosed.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">05</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/silitrain"
+                      >SiliTrain ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Zero-backpropagation evolutionary-strategy adaptation, prefix
+                  hoisting, valves, and leak-safe evaluation contracts.
+                </td>
+                <td>Local reference; deterministic CPU contracts.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">06A</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/silisense"
+                      >SiliSense ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Silicon telemetry behind a two-mode privacy airlock, a
+                  resource guard, and an anti-Goodhart autotuner.
+                </td>
+                <td>Fail-closed reference. Power and energy claims withheld.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">06B</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/ml-os"
+                      >ml-os ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Workstation safety core: atomic GPU leasing, profile compiler,
+                  and provenance stamping.
+                </td>
+                <td>Local reference. License not yet specified in the repository.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">06C</td>
+                <td>
+                  <strong><a href="https://github.com/Moissanite-Labs/weft">Weft ↗</a></strong>
+                </td>
+                <td>
+                  Checked self-adaptation specifications: frame contracts,
+                  invariant gates, and bounded rollback.
+                </td>
+                <td>Specifications and early research; runtime work is separate.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">07</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/siliqwen"
+                      >SiliQwen ↗</a
+                    ></strong
+                  >
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/siligemma"
+                      >SiliGemma ↗</a
+                    ></strong
+                  >
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/silqing"
+                      >Silqing ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  Flagship inference and adaptation runtimes for Qwen, Gemma,
+                  and Inkling-based models, with Hugging Face releases.
+                </td>
+                <td>Published model releases. Throughput measured on an uncontrolled laptop.</td>
+              </tr>
+              <tr>
+                <td class="layer-num">08</td>
+                <td>
+                  <strong
+                    ><a href="https://github.com/Moissanite-Labs/silistack"
+                      >SiliStack ↗</a
+                    ></strong
+                  >
+                </td>
+                <td>
+                  The manifest, DAG planner, host doctor, and pinned clone-plan
+                  generator that tie the stack together.
+                </td>
+                <td>Blueprint and reproducibility tool.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="document-links surface-links">
+          <a href="https://github.com/Moissanite-Labs/silistack/blob/main/stack_manifest.json"
+            >stack_manifest.json ↗</a
+          ><a href="https://github.com/Moissanite-Labs/silistack/issues/1"
+            >Breakthrough tracker ↗</a
+          ><a href="../research/">Lab research ↗</a>
+        </div>
+        <p class="source-note">
+          All thirteen repositories are public and Apache-2.0 or MIT, except
+          <code>ml-os</code>, whose license is not yet asserted. Repository
+          descriptions and current releases take precedence over this summary.
+        </p>
+      </section>
+
+      <section class="section wrap" id="flagships" aria-labelledby="flagships-title">
+        <div class="section-heading">
+          <div class="section-label"><span>02</span> Releases</div>
+          <h2 id="flagships-title">Models in<br /><span>the open.</span></h2>
+        </div>
+        <p class="stack-intro">
+          The runtime layer publishes quantized checkpoints through the
+          SiliQuant Flagships collection. Versions move quickly in these
+          repositories; the links below follow the releases currently named in
+          the project READMEs rather than the older mapping in the manifest.
+        </p>
+        <div class="flagship-grid">
+          <article class="flagship">
+            <h3><a href="https://github.com/Moissanite-Labs/siliqwen">SiliQwen ↗</a></h3>
+            <p>Qwen-based dense runtime. The repository describes a 3.0 release with compressed KV and a bare-metal sm_86 engine.</p>
+            <div class="document-links">
+              <a href="https://huggingface.co/ahrazzle/SiliQwen-3.0">SiliQwen 3.0 ↗</a>
+            </div>
+          </article>
+          <article class="flagship">
+            <h3><a href="https://github.com/Moissanite-Labs/siligemma">SiliGemma ↗</a></h3>
+            <p>Gemma-based inference engine and SECDED lattice toolkit. The repository describes 3.0 (E4B) and 2.0 (E2B) releases.</p>
+            <div class="document-links">
+              <a href="https://huggingface.co/ahrazzle/SiliGemma-3.0">SiliGemma 3.0 ↗</a>
+            </div>
+          </article>
+          <article class="flagship">
+            <h3><a href="https://github.com/Moissanite-Labs/silqing">Silqing ↗</a></h3>
+            <p>Hybrid GPU and AVX-512 runtime for an Inkling-based MoE model, with a 2.0 release and a compact roadmap.</p>
+            <div class="document-links">
+              <a href="https://huggingface.co/ahrazzle/Silqing-2.0">Silqing 2.0 ↗</a>
+            </div>
+          </article>
+          <article class="flagship">
+            <h3><a href="https://github.com/Moissanite-Labs/holosphere">HoloSphere ↗</a></h3>
+            <p>From-scratch geometric model published alongside Lean proofs and kernel receipts. The repository describes SiliSphere 2.0 / V6.</p>
+            <div class="document-links">
+              <a href="https://huggingface.co/ahrazzle/SiliSphere-2.0">SiliSphere 2.0 ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="document-links surface-links">
+          <a
+            href="https://huggingface.co/collections/ahrazzle/siliquant-flagships-6b09fd348ec8b911eb469008"
+            >SiliQuant Flagships collection ↗</a
+          >
+        </div>
+      </section>
+
+      <section class="section wrap" id="verify" aria-labelledby="verify-title">
+        <div class="section-heading">
+          <div class="section-label"><span>03</span> Verification</div>
+          <h2 id="verify-title">Check it<br /><span>yourself.</span></h2>
+        </div>
+        <p class="stack-intro">
+          The umbrella CLI uses only the Python standard library. It checks the
+          manifest for acyclicity and pinned commits, plans a build path for a
+          chosen model, emits a deterministic clone-and-checkout script, and
+          inspects host tooling.
+        </p>
+        <pre class="commands"><code>git clone https://github.com/Moissanite-Labs/silistack.git
+cd silistack
+
+silistack doctor --json
+silistack plan --model siliqwen --json
+silistack clone-plan --model siligemma --target-dir ./workspace --shell
+
+make test-3mode   # isolated CPU parity: -I -B, -I -O -B, -I -B -W error</code></pre>
+        <div class="callout">
+          <strong>What the checks cover.</strong> CI reproduces the pure-CPU,
+          C++/header, parity, and hygiene suites. GPU timing, SASS audits, and
+          quality receipts in the component repositories come from author-local
+          runs on an uncontrolled laptop; they are published with verdict files
+          and are not independently reproduced in CI. Throughput figures carry
+          an <code>UNCONTROLLED_LAPTOP_NOT_CLAIMED</code> boundary, and power or
+          energy-efficiency figures are withheld until a controlled rerun.
+        </div>
+      </section>
+
+      <section class="section wrap" id="boundaries" aria-labelledby="boundaries-title">
+        <div class="section-heading">
+          <div class="section-label"><span>04</span> Boundaries</div>
+          <h2 id="boundaries-title">A map, not<br /><span>a finished road.</span></h2>
+        </div>
+        <div class="principle-grid">
+          <article>
+            <span>01 / SCOPE</span>
+            <h3>Not one product.</h3>
+            <p>
+              The layers are separate repositories. The DAG shows intended
+              composition and build order, not a single installable platform.
+            </p>
+          </article>
+          <article>
+            <span>02 / EVIDENCE</span>
+            <h3>Not independent validation.</h3>
+            <p>
+              Several preregistered gates were missed and are disclosed in the
+              repositories' verdict files. A passing local check is not a
+              general claim about the model family.
+            </p>
+          </article>
+          <article>
+            <span>03 / PROOFS</span>
+            <h3>Not deployed capability.</h3>
+            <p>
+              Formal proofs cover stated properties of small kernels and
+              contracts. They do not certify the whole stack or the behavior of
+              a released model.
+            </p>
+          </article>
+          <article>
+            <span>04 / TELEMETRY</span>
+            <h3>No power claims.</h3>
+            <p>
+              Laptop power, energy, and efficiency figures are withheld. Camera
+              and microphone endpoints are refused except under an explicit,
+              time-limited opt-in for ultrasonic summary statistics.
+            </p>
+          </article>
+          <article>
+            <span>05 / STATUS</span>
+            <h3>Moving quickly.</h3>
+            <p>
+              These repositories were created in November 2026 and are under
+              active development. Repository READMEs and receipts are the
+              current record; this page is a snapshot.
+            </p>
+          </article>
+          <article>
+            <span>06 / PLACE</span>
+            <h3>One track among others.</h3>
+            <p>
+              SiliStack is a research track alongside the lab's agent,
+              collaboration, and Weft work. It does not replace the intended
+              journey described on the
+              <a href="../#ecosystem">ecosystem map</a>.
+            </p>
+          </article>
+        </div>
+        <p class="source-note">
+          Catalog snapshot: <time datetime="2026-12-02">2 December 2026</time>.
+          See the
+          <a href="https://github.com/Moissanite-Labs/silistack">SiliStack repository</a>
+          and each project's documentation for current details.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a class="footer-name" href="../">MOISSANITE LABS</a
+      ><span>© 2026 Moissanite Labs</span
+      ><a href="https://github.com/Moissanite-Labs/.github"
+        >Site source <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+  </body>
+</html>

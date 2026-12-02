@@ -827,3 +827,34 @@ blockquote p {
   .map-grid, .journey ol { grid-template-columns: 1fr; }
   .map-core { grid-column: auto; }
 }
+
+/* SiliStack catalog page: a compact layer table and release cards. */
+.stack-intro { color: var(--dim); font-size: 15px; max-width: 75ch; margin: 0 0 8px; }
+.tablewrap { overflow-x: auto; }
+.stack-table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+.stack-table th { font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--steel); text-align: left; padding: 14px 16px; border-top: 1px solid var(--accent); white-space: nowrap; }
+.stack-table td { text-align: left; vertical-align: top; padding: 20px 16px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; line-height: 1.65; }
+.stack-table td strong { display: block; color: var(--paper); font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+.stack-table td strong a:hover { color: var(--accent); }
+.stack-table .layer-num { font: 11px var(--mono); color: var(--accent); white-space: nowrap; }
+.stack-table code, .commands code, .callout code { font: 12px var(--mono); color: var(--paper); }
+.flagship-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin: 34px 0 28px; }
+.flagship { border-top: 1px solid var(--accent); padding-top: 20px; }
+.flagship h3 { font-size: 21px; font-weight: 500; letter-spacing: -.03em; }
+.flagship p { color: var(--dim); font-size: 13px; margin: 14px 0 16px; }
+.commands { background: #0e1012; border: 1px solid var(--line); padding: 22px 24px; overflow-x: auto; margin: 30px 0; }
+.commands code { font-size: 12px; line-height: 1.9; color: var(--steel); white-space: pre; }
+.callout { margin: 30px 0 0; padding: 23px 27px; border: 1px solid var(--line); background: #0e1012; color: var(--dim); font-size: 14px; max-width: 100ch; }
+.callout strong { color: var(--paper); font-weight: 600; }
+@media (max-width: 1050px) {
+  .flagship-grid { grid-template-columns: repeat(2, 1fr); }
+  .stack-table td { min-width: 210px; }
+}
+@media (max-width: 700px) {
+  .flagship-grid { grid-template-columns: 1fr; gap: 20px; }
+  .stack-table th, .stack-table td { padding: 14px 12px; }
+  .callout { padding: 20px; }
+}
+@media (max-width: 700px) {
+  nav { flex-wrap: wrap; }
+}
