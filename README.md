@@ -44,10 +44,10 @@ products. Weft is linked only at https://w3ft.org.
 A merge to `main` publishes the site automatically. Keep the refresh in a PR until
 production publication is explicitly authorized.
 
-### December 2026 SiliStack catalog
+### December 2026 Stack catalog
 
 `docs/stack/index.html` catalogues the new open-LLM research track published at
-`Moissanite-Labs/silistack`: eight layers, thirteen public repositories, flagship
+`Moissanite-Labs/stack`: eight layers, thirteen public repositories, flagship
 model releases, the pinned manifest and reproduction CLI, and a short statement
 of verification boundaries. It is linked from the main site navigation, the
 ecosystem map rail, the main and `/ml/` ecosystem pages, and the research pages,

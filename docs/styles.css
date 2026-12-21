@@ -828,7 +828,7 @@ blockquote p {
   .map-core { grid-column: auto; }
 }
 
-/* SiliStack catalog page: a compact layer table and release cards. */
+/* Stack catalog page: a compact layer table and release cards. */
 .stack-intro { color: var(--dim); font-size: 15px; max-width: 75ch; margin: 0 0 8px; }
 .tablewrap { overflow-x: auto; }
 .stack-table { width: 100%; border-collapse: collapse; margin-top: 28px; }
