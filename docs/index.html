@@ -180,7 +180,7 @@
             <a href="#research">Communication &amp; cognition ↓</a
             ><a href="#exo">Device reach ↓</a
             ><a href="stack/">SiliStack / LLM stack ↗</a
-            ><a href="https://w3ft.org">Weft / public site ↗</a>
+            ><a href="https://w3ft.org">Weft / research ↗</a>
           </div>
           <figcaption>
             This map shows intended relationships, not a fully integrated platform.
@@ -208,7 +208,8 @@
               development and the shared-engine boundary remain in progress.
             </p>
             <p>
-              Exo OS and a pocket companion are longer-term directions. Exyber
+              Exo OS has a built, audited image whose native acceptance tests
+              have not yet passed; a pocket companion is a longer-term direction. Exyber
               explores device reach; these are not yet one seamless experience.
             </p>
             <a class="text-link" href="https://github.com/Moissanite-Labs/exo"
@@ -242,7 +243,7 @@
               environments.
             </p>
             <p>
-              A specification and schema are a starting point. Cross-harness
+              A specification, schema and reference server are a starting point. Cross-harness
               portability and an opt-in catalogue remain goals. Learning a
               preference never grants permission.
             </p>
@@ -338,23 +339,27 @@
         </article>
         <article class="project" id="weft" aria-labelledby="weft-title">
           <div class="project-id">
-            <span>006 / PUBLIC PRESENCE</span><span class="status">Public site live</span>
+            <span>006 / ADAPTIVE MODELS</span><span class="status">Early research</span>
           </div>
           <div class="project-main">
             <h3 id="weft-title">
               <a href="https://w3ft.org">Weft <span aria-hidden="true">↗</span></a>
             </h3>
-            <p class="project-tagline">The lab’s public weave.</p>
+            <p class="project-tagline">Change a model, within bounds you can check.</p>
           </div>
           <div class="project-detail">
             <p>
-              Weft is live at the public site. Implementation is organized across
-              three separate codebases that are not yet linked from here; the
-              public entry point is the site itself. A future home at
-              siliconcordat.com/weft is planned alongside the current URL.
+              Open research on adding and transferring capabilities in trained
+              networks: a weight update commits only inside a checked distance
+              from a saved baseline and its budget. Core runtime components run
+              and are tested in CI; ledger contracts remain unrun drafts and
+              hardware stages are not built. The first transfer experiment was
+              judged confounded on review and a matched rerun is proposed.
+              Papers, records and misses are public. w3ft.org now redirects to
+              siliconcordat.com/weft.
             </p>
             <a class="text-link" href="https://w3ft.org"
-              >Visit w3ft.org <span aria-hidden="true">↗</span></a
+              >Visit Weft <span aria-hidden="true">↗</span></a
             >
           </div>
         </article>
@@ -381,6 +386,41 @@
             </div>
           </div>
         </article>
+        <article class="research-block" id="papers" aria-labelledby="papers-title">
+          <div>
+            <span class="eyebrow">New / Interpretability, diffusion &amp; refinement</span>
+            <h3 id="papers-title">
+              Papers, with their<br />failures attached.
+            </h3>
+          </div>
+          <div>
+            <p>
+              Transverse Interp studies transformer internals with Lean-checked
+              algebra and guarded model measurements, and publishes its negative
+              results and one retraction alongside its wins. Three December
+              repository preprints: a diffusion sampler run as a
+              programmable-controller scan cycle (C++20 engine passes 100/100
+              gates; 6 of 7 preregistered synthetic gates passed, the
+              committed-token churn gate failed), the radial blind spot of
+              RMSNorm transformers (steering-based bit allocation lost to uniform
+              precision; training and packed-inference gains are unmeasured), and
+              sleep-derived consolidation operators. Hone tests a compact
+              refinement engine against 23 preregistered hypotheses; its
+              single-seed pilot hit kill gates on three and promoted none.
+            </p>
+            <p>
+              These are preprints, not peer-reviewed. Most evidence is synthetic,
+              single-host, CPU-only or finite-panel; nothing is claimed about
+              natural-language accuracy, GPU latency or energy.
+            </p>
+            <div class="document-links">
+              <a href="https://moissanite-labs.github.io/interp/paper/">Papers ↗</a
+              ><a href="https://moissanite-labs.github.io/interp/">Transverse Interp ↗</a
+              ><a href="https://moissanite-labs.github.io/diffusion/">Diffusion ↗</a
+              ><a href="https://moissanite-labs.github.io/hone/">Hone ↗</a>
+            </div>
+          </div>
+        </article>
         <article class="research-block" id="silistack" aria-labelledby="silistack-title">
           <div>
             <span class="eyebrow">New / Open LLM stack</span>
@@ -395,16 +435,18 @@
               bare-metal kernels, recurrent dynamics, zero-backpropagation
               adaptation, telemetry, and flagship runtimes. It is a blueprint
               with a pinned manifest and dependency planner, not an integrated
-              product. GPU measurements are author-local and disclosed; power
-              claims are withheld.
+              product. GPU measurements are author-local or single rented-GPU
+              runs, and are disclosed; power claims are withheld. December added
+              an 8 GiB-laptop 35B release and a Lean theorem prover that keeps 3
+              of the teacher's 4 passes on six test theorems.
             </p>
             <div class="document-links">
               <a href="stack/">Open the SiliStack catalog ↗</a
-              ><a href="https://github.com/Moissanite-Labs/silistack"
+              ><a href="https://github.com/Moissanite-Labs/stack"
                 >Manifest and CLI ↗</a
               ><a
-                href="https://huggingface.co/collections/ahrazzle/siliquant-flagships-6b09fd348ec8b911eb469008"
-                >SiliQuant Flagships ↗</a
+                href="https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008"
+                >Best in Class (Custom Stack) ↗</a
               >
             </div>
           </div>
@@ -464,7 +506,7 @@
         </aside>
         <p class="source-note">
           Scope and maturity snapshot:
-          <time datetime="2026-12-02">2 December 2026</time>, including the new
+          <time datetime="2026-12-21">21 December 2026</time>, including the
           <a href="stack/">SiliStack catalog</a>. See the public repositories
           and project pages for current implementation details.
         </p>
