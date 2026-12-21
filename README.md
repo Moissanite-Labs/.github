@@ -60,3 +60,14 @@ author-local runs on an uncontrolled laptop and carry
 withheld. Gate misses and proof scope belong next to capability claims, and
 per-repository READMEs take precedence over the manifest's older release
 mapping. Do not link private repositories from the published HTML.
+
+### 21 December 2026 refresh
+
+- Repository links follow the December renames (`silistack` → `stack`, `siliquant` →
+  `quant`, `silikernels` → `kernels`, `sililoop` → `loop`, `silitrain` → `train`,
+  `silisense` → `sense`, `siligemma` → `gemma`, `silqing` → `qing`); old addresses redirect.
+- The Hugging Face collection "SiliQuant Flagships" is now "Best in Class (Custom Stack)".
+- New research preprints (Transverse Interp, Diffusion, Hone) are linked through their
+  GitHub Pages sites, with their negative results and scope limits beside the claims.
+- Weft is described as early research; w3ft.org now redirects to siliconcordat.com/weft.
+- siliconcordat.com serves its own pages and does not mirror this site.
