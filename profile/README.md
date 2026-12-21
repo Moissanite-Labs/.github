@@ -21,9 +21,9 @@ Our name draws on silicon and carbon bonded in moissanite: a metaphor for differ
 
 The intended journey is **bring a problem → find a team → make and review the work → preserve the record → learn from use**. It is a target for integration, not a claim that a complete connected platform is live. Each component should also work with tools outside this ecosystem. Synmerit does not itself create companies, confer ownership, make payments, or establish legal rights.
 
-## SiliStack — open LLM research
+## Stack — open LLM research
 
-[**SiliStack**](https://github.com/Moissanite-Labs/silistack) is a research track catalogued in the [site's stack section](https://moissanite-labs.github.io/.github/stack/): thirteen public repositories across eight layers, from tokenizer contracts and lattice quantization through Lean-verified codegen, bare-metal Ampere and AVX-512 kernels, recurrent dynamics, zero-backpropagation adaptation and telemetry to flagship runtimes. It publishes a pinned [manifest](https://github.com/Moissanite-Labs/silistack/blob/main/stack_manifest.json), a dependency planner and a reproduction CLI, alongside [SiliQuant Flagships](https://huggingface.co/collections/ahrazzle/siliquant-flagships-6b09fd348ec8b911eb469008) model releases.
+[**Stack**](https://github.com/Moissanite-Labs/stack) is a research track catalogued in the [site's stack section](https://moissanite-labs.github.io/.github/stack/): thirteen public repositories across eight layers, from tokenizer contracts and lattice quantization through Lean-verified codegen, bare-metal Ampere and AVX-512 kernels, recurrent dynamics, zero-backpropagation adaptation and telemetry to flagship runtimes. It publishes a pinned [manifest](https://github.com/Moissanite-Labs/stack/blob/main/stack_manifest.json), a dependency planner and a reproduction CLI, alongside [Best in Class (Custom Stack)](https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008) model releases.
 
 This is a blueprint and a set of working references, not an integrated product. GPU measurements are author-local on an uncontrolled laptop (`UNCONTROLLED_LAPTOP_NOT_CLAIMED`) with gate misses disclosed in the repositories; power and energy-efficiency figures are withheld. CI reproduces the CPU, header, parity and hygiene suites. The [catalog](https://moissanite-labs.github.io/.github/stack/) carries a maturity label for each layer.
 
@@ -39,4 +39,4 @@ The wider practice connects applied work at [ASKA Digital](https://digital.askac
 
 Read the repositories, question assumptions, and contribute reviewable work. Start with each project's current documentation, issues, and pull requests, or join the [organization discussions](https://github.com/orgs/Moissanite-Labs/discussions).
 
-Scope and maturity snapshot: **2 December 2026**, including SiliStack. See the [ecosystem index](https://moissanite-labs.github.io/.github/ml/) and current repository documentation for details.
+Scope and maturity snapshot: **2 December 2026**, including Stack. See the [ecosystem index](https://moissanite-labs.github.io/.github/ml/) and current repository documentation for details.
