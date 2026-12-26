@@ -59,10 +59,9 @@
           <h1 id="hero-title">From tokens<br />to <span>silicon.</span></h1>
           <p class="hero-deck">An open LLM research stack.</p>
           <p class="hero-description">
-            Thirteen public repositories across eight layers, from tokenizer
-            contracts and lattice quantization to bare-metal kernels, verified
-            codegen, and flagship runtimes. Research and working references—not
-            an integrated product.
+            Eight layers connect tokenizer contracts to inference runtimes.
+            The manifest pins thirteen repositories so you can inspect each
+            component and reproduce its tests separately.
           </p>
           <div class="hero-actions-wrap">
             <div class="hero-actions">
@@ -70,8 +69,8 @@
                 >Browse the layers <span aria-hidden="true">↓</span></a
               ><a
                 class="text-link"
-                href="https://github.com/Moissanite-Labs/stack"
-                >Read the manifest <span aria-hidden="true">↗</span></a
+                href="#flagships"
+                >Browse releases <span aria-hidden="true">↓</span></a
               >
             </div>
           </div>
@@ -84,12 +83,10 @@
           <h2 id="repositories-title">Many layers.<br /><span>One DAG.</span></h2>
         </div>
         <p class="stack-intro">
-          Stack is the top-level blueprint: a machine-readable manifest, a
-          topological dependency planner, a host doctor, and a pinned clone-plan
-          generator. Each layer lives in its own public repository so it can be
-          read, run, or replaced on its own. The dependency graph describes how
-          the pieces are intended to compose; it is not a claim that they ship
-          as one installable system.
+          Stack records which components depend on each other, checks host
+          tools and generates a plan for checking out specific revisions.
+          The graph describes a build order. Each project has its own
+          maturity and evidence, and integration is still a research goal.
         </p>
         <div class="tablewrap">
           <table class="stack-table">
@@ -106,7 +103,7 @@
                 <td class="layer-num">01</td>
                 <td>
                   <strong
-                    ><a href="https://github.com/Moissanite-Labs/tok"
+                    ><a href="https://github.com/Moissanite-Labs/stack/tree/main/layers/silitok"
                       >Tok ↗</a
                     ></strong
                   >
@@ -116,7 +113,8 @@
                   token-weighted NLL and a CPU-resident long-vocabulary
                   embedding streamer.
                 </td>
-                <td>Early reference. Pure-Python core plus C11/C++20 headers; CPU parity suites.</td>
+                <td>Early reference with CPU parity tests. Current code lives in Stack.
+                  The manifest pins the <a href="https://github.com/Moissanite-Labs/tok">archived Tok repository ↗</a>.</td>
               </tr>
               <tr>
                 <td class="layer-num">02</td>
@@ -125,14 +123,16 @@
                     ><a href="https://github.com/Moissanite-Labs/quant"
                       >Quant ↗</a
                     ></strong
-                  >
+                  ><a href="https://moissanite-labs.github.io/quant/">Program page ↗</a>
                 </td>
                 <td>
                   Lattice quantization theory, drift gauges, cliff protection,
                   Hadamard rotations, and the <code>.slqi</code>/<code>.slgb</code>/<code>.slqw</code>
                   wire formats.
                 </td>
-                <td>Research and local reference.</td>
+                <td>Research and local reference. Some December studies missed preregistered targets.
+                  The <a href="https://github.com/Moissanite-Labs/quant/pull/218">Dory rollback study ↗</a>
+                  is under review. Published model weights are listed below.</td>
               </tr>
               <tr>
                 <td class="layer-num">03A</td>
@@ -141,13 +141,18 @@
                     ><a href="https://github.com/Moissanite-Labs/kernels"
                       >Kernels ↗</a
                     ></strong
-                  >
+                  ><a href="https://moissanite-labs.github.io/kernels/">Program page ↗</a>
                 </td>
                 <td>
                   Low-register, zero-spill Ampere and AVX-512 kernels for
                   quantized inference.
                 </td>
-                <td>Author-local GPU verification; CPU suites reproduce in CI.</td>
+                <td>The <a href="https://github.com/Moissanite-Labs/kernels/pull/34">Blackwell study ↗</a>
+                  ran on one RTX PRO 4500. CI checks the recorded results.
+                  Attention pruning on the
+                  <a href="https://github.com/Moissanite-Labs/kernels/pull/56">RTX 3080 ↗</a> and
+                  <a href="https://github.com/Moissanite-Labs/kernels/pull/57">M1 Max ↗</a>
+                  remains under review. Kernel timings alone cannot predict whole-model speed.</td>
               </tr>
               <tr>
                 <td class="layer-num">03B</td>
@@ -162,7 +167,9 @@
                   Lean-verified, pure-<code>Init</code> codegen for PTX and C11
                   bitwise kernels, with error-correction proofs.
                 </td>
-                <td>Formal-methods research. Proofs have a stated scope.</td>
+                <td>Formal-methods research. The December study assembled PTX for
+                  sm_90 and sm_120 offline. It did not run the code on a GPU.
+                  The proofs cover specific operations only.</td>
               </tr>
               <tr>
                 <td class="layer-num">04A</td>
@@ -237,7 +244,7 @@
                   Workstation safety core: atomic GPU leasing, profile compiler,
                   and provenance stamping.
                 </td>
-                <td>Local reference. License not yet specified in the repository.</td>
+                <td>Local reference. Apache-2.0.</td>
               </tr>
               <tr>
                 <td class="layer-num">06C</td>
@@ -248,13 +255,14 @@
                   Checked self-adaptation specifications: frame contracts,
                   invariant gates, and bounded rollback.
                 </td>
-                <td>Specifications and early research; runtime work is separate.</td>
+                <td>Early research. Tests cover weight drift and budget checks.
+                  Transfer between trained models remains unproven.</td>
               </tr>
               <tr>
                 <td class="layer-num">07</td>
                 <td>
                   <strong
-                    ><a href="https://github.com/Moissanite-Labs/qwen"
+                    ><a href="https://github.com/Moissanite-Labs/vertical/tree/main/runtimes/siliqwen"
                       >Qwen ↗</a
                     ></strong
                   >
@@ -270,10 +278,14 @@
                   >
                 </td>
                 <td>
-                  Flagship inference and adaptation runtimes for Qwen, Gemma,
-                  and Inkling-based models, with Hugging Face releases.
+                  Inference runtimes for Qwen, Gemma and Inkling models.
+                  The Qwen runtime now lives in
+                  <a href="https://moissanite-labs.github.io/vertical/">Vertical ↗</a>,
+                  outside the manifest.
                 </td>
-                <td>Published model releases. Throughput measured on an uncontrolled laptop.</td>
+                <td>Published checkpoints. The manifest still pins the
+                  <a href="https://github.com/Moissanite-Labs/qwen">archived Qwen repository ↗</a>.
+                  Reported laptop timings apply to individual runs.</td>
               </tr>
               <tr>
                 <td class="layer-num">08</td>
@@ -288,7 +300,10 @@
                   The manifest, DAG planner, host doctor, and pinned clone-plan
                   generator that tie the stack together.
                 </td>
-                <td>Blueprint and reproducibility tool.</td>
+                <td>Build planning and reproducibility tools. December added
+                  <a href="https://github.com/Moissanite-Labs/stack/tree/main/certs">82 certificate suites ↗</a>
+                  and two studies. The <a href="https://github.com/Moissanite-Labs/stack/pull/16">inference survey ↗</a>
+                  remains under review.</td>
               </tr>
             </tbody>
           </table>
@@ -298,12 +313,13 @@
             >stack_manifest.json ↗</a
           ><a href="https://github.com/Moissanite-Labs/stack/issues/1"
             >Breakthrough tracker ↗</a
+          ><a href="https://moissanite-labs.github.io/stack/">Stack Explorer ↗</a
           ><a href="../research/">Lab research ↗</a>
         </div>
         <p class="source-note">
-          All thirteen repositories are public and Apache-2.0 or MIT, except
-          <code>ml-os</code>, whose license is not yet asserted. Repository
-          descriptions and current releases take precedence over this summary.
+          The manifest preserves older project names, including the
+          <code>silistack</code> CLI and its model identifiers.
+          The links above follow current source locations.
         </p>
       </section>
 
@@ -313,45 +329,82 @@
           <h2 id="flagships-title">Models in<br /><span>the open.</span></h2>
         </div>
         <p class="stack-intro">
-          The runtime layer publishes quantized checkpoints through the
-          Best in Class (Custom Stack) collection. Versions move quickly in these
-          repositories; the links below follow the releases currently named in
-          the project READMEs rather than the older mapping in the manifest.
+          These public checkpoints have different levels of testing.
+          The <a href="https://github.com/Moissanite-Labs/quant/blob/main/notes/releases-2026-12.md">December release notes ↗</a>
+          also list six Vertical v2 packs with CPU signal checks. Their target
+          memory fit, speed and end-to-end accuracy still need runtime tests.
         </p>
         <div class="flagship-grid">
           <article class="flagship">
-            <h3><a href="https://github.com/Moissanite-Labs/qwen">Qwen ↗</a></h3>
-            <p>Qwen-based dense runtime. The repository describes a 3.0 release with compressed KV and a bare-metal sm_86 engine.</p>
+            <h3><a href="https://huggingface.co/ahrazzle/Dory-2.0-4B-CrystalSpec-v2">Dory 2.0 · 4B ↗</a></h3>
+            <p>The December 26 CrystalSpec v2 checkpoint mixes four- and eight-bit weights. Its three-corpus mean perplexity fell from 7.57 to 7.55 versus the prototype. It added 207 MiB of tensor data and decoded more slowly in the same test.</p>
             <div class="document-links">
-              <a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Instruct-Ternary-MXFP8-KVCache-Hadamard-mlabs">Qwen2.5-1.5B release ↗</a>
+              <a href="https://huggingface.co/ahrazzle/Dory-2.0-4B-CrystalSpec-v2">Model card ↗</a>
+              <a href="https://huggingface.co/ahrazzle/Dory-2.0-4B-CrystalSpec-W4A16-Prototype">Earlier prototype ↗</a>
+            </div>
+          </article>
+          <article class="flagship">
+            <h3><a href="https://github.com/Moissanite-Labs/vertical/tree/main/runtimes/siliqwen">Qwen4 · 35B ↗</a></h3>
+            <p>The B2 Pro text model peaked at 7.16 GiB on an 8 GiB RTX 3080 Laptop. WikiText-2 perplexity was 10.700 versus 10.339 for the BF16 teacher. The Python reference decoder produced 0.15 tokens per second.</p>
+            <div class="document-links">
+              <a href="https://huggingface.co/ahrazzle/Qwen4-35B-A3B-SLQW4PLE-8GB-B2-Pro-mlabs">B2 Pro release ↗</a>
+              <a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Instruct-Ternary-MXFP8-KVCache-Hadamard-mlabs">Qwen2.5 · 1.5B ↗</a>
+            </div>
+          </article>
+          <article class="flagship">
+            <h3><a href="https://huggingface.co/ahrazzle/Goedel-Prover-V3-D4-E8-8GB-v3-mlabs">Goedel · V3 ↗</a></h3>
+            <p>The 27B Lean prover ran on the same laptop GPU with a peak of 7.23 GiB. It proved three of six test theorems. The BF16 teacher proved four.</p>
+            <div class="document-links">
+              <a href="https://huggingface.co/ahrazzle/Goedel-Prover-V3-D4-E8-8GB-v3-mlabs">V3 release ↗</a>
+              <a href="https://moissanite-labs.github.io/vertical/">Vertical runtime ↗</a>
+            </div>
+          </article>
+          <article class="flagship">
+            <h3><a href="https://huggingface.co/ahrazzle/Goedel-Prover-V3-PCWSC-DRQ-LoRA-SchmittTrigger-v3.2-mlabs">Goedel · V3.2 ↗</a></h3>
+            <p>This public research checkpoint uses proof-token-only LoRA training and Schmitt loop control. First-try passes rose from 8 to 19 of 80 versus V3.1, but it passed only two of the six small tests. The separate sleep-consolidation trial did not advance.</p>
+            <div class="document-links">
+              <a href="https://github.com/Moissanite-Labs/quant/pull/180">V3.2 study in review ↗</a>
+              <a href="https://github.com/Moissanite-Labs/quant/pull/188">SelectiveGDN study in review ↗</a>
             </div>
           </article>
           <article class="flagship">
             <h3><a href="https://github.com/Moissanite-Labs/gemma">Gemma ↗</a></h3>
-            <p>Gemma-based inference engine and SECDED lattice toolkit. The repository describes 3.0 (E4B) and 2.0 (E2B) releases.</p>
+            <p>The E4B release uses Hadamard rotation and error correction. In a separate Gemma 4 26B study, reloading the mixed-precision model used 14.59 GiB of resident memory on an H200.</p>
             <div class="document-links">
-              <a href="https://huggingface.co/ahrazzle/Gemma-4-E4B-it-Hadamard-SECDED-KVCompression-v3-mlabs">Gemma-4-E4B release ↗</a>
+              <a href="https://huggingface.co/ahrazzle/Gemma-4-E4B-it-Hadamard-SECDED-KVCompression-v3-mlabs">E4B release ↗</a>
+              <a href="https://github.com/Moissanite-Labs/quant/pull/174">26B study ↗</a>
             </div>
           </article>
           <article class="flagship">
             <h3><a href="https://github.com/Moissanite-Labs/qing">Qing ↗</a></h3>
-            <p>Hybrid GPU and AVX-512 runtime for an Inkling-based MoE model, with a 2.0 release and a compact roadmap.</p>
+            <p>This runtime splits work between the GPU and an AVX-512 CPU. The published Inkling 2 Mini model combines low-precision weights with a compressed attention cache.</p>
             <div class="document-links">
-              <a href="https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-KVQuant-HadamardRot-CUDA-sm86-v2-mlabs">Inkling-2-Mini release ↗</a>
+              <a href="https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-KVQuant-HadamardRot-CUDA-sm86-v2-mlabs">Inkling 2 Mini release ↗</a>
             </div>
           </article>
           <article class="flagship">
             <h3><a href="https://github.com/Moissanite-Labs/holosphere">HoloSphere ↗</a></h3>
-            <p>From-scratch geometric model published alongside Lean proofs and kernel receipts. The repository describes HoloSphere-V6.</p>
+            <p>A geometric model trained from scratch. The project publishes Lean proofs for specific operations and reports which experimental targets it missed.</p>
             <div class="document-links">
-              <a href="https://huggingface.co/ahrazzle/Holosphere-v6-Quaternion-Cayley-SECDED-mlabs">HoloSphere-V6 release ↗</a>
+              <a href="https://huggingface.co/ahrazzle/Holosphere-v6-Quaternion-Cayley-SECDED-mlabs">V6 release ↗</a>
+            </div>
+          </article>
+          <article class="flagship">
+            <h3><a href="https://moissanite-labs.github.io/diffusion/">Open-dCoder ↗</a></h3>
+            <p>This 0.5B masked diffusion checkpoint mixes four- and eight-bit weights. Its experimental CPU runtime lives in Diffusion, outside the Stack manifest.</p>
+            <div class="document-links">
+              <a href="https://huggingface.co/ahrazzle/open-dcoder-0.5B-pact-q4-mlabs">Model card ↗</a>
+              <a href="https://github.com/Moissanite-Labs/diffusion/pull/7">CPU runtime ↗</a>
             </div>
           </article>
         </div>
         <div class="document-links surface-links">
           <a
-            href="https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008"
-            >Best in Class (Custom Stack) collection ↗</a
+            href="https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack"
+            >Best in Class (Custom Stack) ↗</a
+          ><a
+            href="https://huggingface.co/collections/ahrazzle/best-in-class-standard-stack"
+            >Best in Class (Standard Stack) ↗</a
           >
         </div>
       </section>
@@ -362,13 +415,15 @@
           <h2 id="verify-title">Check it<br /><span>yourself.</span></h2>
         </div>
         <p class="stack-intro">
-          The umbrella CLI uses only the Python standard library. It checks the
-          manifest for acyclicity and pinned commits, plans a build path for a
-          chosen model, emits a deterministic clone-and-checkout script, and
-          inspects host tooling.
+          The Stack CLI checks the pins and dependency order, inspects local
+          tools and prints a checkout plan. Use a clean clone and an active
+          Python 3.11+ environment outside it with setuptools 77 or later.
+          The tests reject Python bytecode caches in the checkout.
         </p>
         <pre class="commands"><code>git clone https://github.com/Moissanite-Labs/stack.git
 cd stack
+export PYTHONDONTWRITEBYTECODE=1
+python3 -m pip install --no-build-isolation --no-deps -e .
 
 silistack doctor --json
 silistack plan --model siliqwen --json
@@ -378,9 +433,11 @@ make test-3mode   # isolated CPU parity: -I -B, -I -O -B, -I -B -W error</code><
         <div class="callout">
           <strong>What the checks cover.</strong> CI reproduces the pure-CPU,
           C++/header, parity, and hygiene suites. GPU timing, SASS audits, and
-          quality receipts in the component repositories come from author-local
-          runs on an uncontrolled laptop; they are published with verdict files
-          and are not independently reproduced in CI. Throughput figures carry
+          quality receipts in the component repositories come mostly from
+          author-local runs on an uncontrolled laptop; some December studies
+          also used single runs on rented cloud GPUs (H200, A100, L4, RTX PRO
+          4500). They are published with verdict files and are not
+          independently reproduced in CI. Throughput figures carry
           an <code>UNCONTROLLED_LAPTOP_NOT_CLAIMED</code> boundary, and power or
           energy-efficiency figures are withheld until a controlled rerun.
         </div>
@@ -389,15 +446,15 @@ make test-3mode   # isolated CPU parity: -I -B, -I -O -B, -I -B -W error</code><
       <section class="section wrap" id="boundaries" aria-labelledby="boundaries-title">
         <div class="section-heading">
           <div class="section-label"><span>04</span> Boundaries</div>
-          <h2 id="boundaries-title">A map, not<br /><span>a finished road.</span></h2>
+          <h2 id="boundaries-title">What the<br /><span>evidence covers.</span></h2>
         </div>
         <div class="principle-grid">
           <article>
             <span>01 / SCOPE</span>
             <h3>Not one product.</h3>
             <p>
-              The layers are separate repositories. The DAG shows intended
-              composition and build order, not a single installable platform.
+              Each project has its own build and release cycle. The
+              dependency graph shows how the layers could fit together.
             </p>
           </article>
           <article>
@@ -431,9 +488,9 @@ make test-3mode   # isolated CPU parity: -I -B, -I -O -B, -I -B -W error</code><
             <span>05 / STATUS</span>
             <h3>Moving quickly.</h3>
             <p>
-              These repositories were created in November 2026 and are under
-              active development. Repository READMEs and receipts are the
-              current record; this page is a snapshot.
+              Some projects moved in December. For current versions,
+              check the repository documentation and model cards.
+              Open studies may change before review concludes.
             </p>
           </article>
           <article>
@@ -448,7 +505,7 @@ make test-3mode   # isolated CPU parity: -I -B, -I -O -B, -I -B -W error</code><
           </article>
         </div>
         <p class="source-note">
-          Catalog snapshot: <time datetime="2026-12-02">2 December 2026</time>.
+          Catalog snapshot: <time datetime="2026-12-26">26 December 2026</time>.
           See the
           <a href="https://github.com/Moissanite-Labs/stack">Stack repository</a>
           and each project's documentation for current details.

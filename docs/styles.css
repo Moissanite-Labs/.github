@@ -16,7 +16,7 @@
   --steel: #9fb4c4;
   --line: #292c2e;
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif, "DejaVu Sans";
 }
 * {
   box-sizing: border-box;
