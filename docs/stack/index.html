@@ -116,7 +116,7 @@
                   token-weighted NLL and a CPU-resident long-vocabulary
                   embedding streamer.
                 </td>
-                <td>Early reference. Pure-Python core plus C11/C++20 headers; CPU parity suites.</td>
+                <td>Early reference. Pure-Python core plus C11/C++20 headers; CPU parity suites. Since December the code is also kept in the Stack repository (<code>layers/silitok</code>); the manifest still pins the standalone repository.</td>
               </tr>
               <tr>
                 <td class="layer-num">02</td>
@@ -125,14 +125,14 @@
                     ><a href="https://github.com/Moissanite-Labs/quant"
                       >Quant ↗</a
                     ></strong
-                  >
+                  ><br /><a href="https://moissanite-labs.github.io/quant/">Program page ↗</a>
                 </td>
                 <td>
                   Lattice quantization theory, drift gauges, cliff protection,
                   Hadamard rotations, and the <code>.slqi</code>/<code>.slgb</code>/<code>.slqw</code>
                   wire formats.
                 </td>
-                <td>Research and local reference.</td>
+                <td>Research and local reference. December studies with preregistered gates, some on rented cloud GPUs (H200, A100, L4); several ended no-go or falsified, e.g. one study verified 7 of 14 gates and falsified 4.</td>
               </tr>
               <tr>
                 <td class="layer-num">03A</td>
@@ -147,7 +147,7 @@
                   Low-register, zero-spill Ampere and AVX-512 kernels for
                   quantized inference.
                 </td>
-                <td>Author-local GPU verification; CPU suites reproduce in CI.</td>
+                <td>Author-local GPU verification; CPU suites reproduce in CI. December Blackwell (sm_120a) studies ran on one rented GPU; CI re-checks their receipts, not the GPU runs.</td>
               </tr>
               <tr>
                 <td class="layer-num">03B</td>
@@ -162,7 +162,7 @@
                   Lean-verified, pure-<code>Init</code> codegen for PTX and C11
                   bitwise kernels, with error-correction proofs.
                 </td>
-                <td>Formal-methods research. Proofs have a stated scope.</td>
+                <td>Formal-methods research. Proofs have a stated scope. A December study emits sm_90/sm_120 PTX assembled offline, with no GPU execution; 12 of its 107 theorems are axiom-free.</td>
               </tr>
               <tr>
                 <td class="layer-num">04A</td>
@@ -237,7 +237,7 @@
                   Workstation safety core: atomic GPU leasing, profile compiler,
                   and provenance stamping.
                 </td>
-                <td>Local reference. License not yet specified in the repository.</td>
+                <td>Local reference. Apache-2.0.</td>
               </tr>
               <tr>
                 <td class="layer-num">06C</td>
@@ -271,9 +271,12 @@
                 </td>
                 <td>
                   Flagship inference and adaptation runtimes for Qwen, Gemma,
-                  and Inkling-based models, with Hugging Face releases.
+                  and Inkling-based models, with Hugging Face releases. The
+                  related <a href="https://moissanite-labs.github.io/vertical/">sili-vertical ↗</a>
+                  C11/CUDA runtime, outside the pinned manifest, now also houses
+                  the Qwen code.
                 </td>
-                <td>Published model releases. Throughput measured on an uncontrolled laptop.</td>
+                <td>Published model releases. Throughput measured on an uncontrolled laptop. sili-vertical figures are in its README from one RTX 3080 Laptop; no results file on main yet.</td>
               </tr>
               <tr>
                 <td class="layer-num">08</td>
@@ -288,7 +291,7 @@
                   The manifest, DAG planner, host doctor, and pinned clone-plan
                   generator that tie the stack together.
                 </td>
-                <td>Blueprint and reproducibility tool.</td>
+                <td>Blueprint and reproducibility tool. Since December the repository also holds 82 exact-arithmetic certificate suites (formerly separate <code>*-certs</code> repositories) and two research projects, one of which missed its registered gate; neither is in the manifest yet.</td>
               </tr>
             </tbody>
           </table>
@@ -298,12 +301,16 @@
             >stack_manifest.json ↗</a
           ><a href="https://github.com/Moissanite-Labs/stack/issues/1"
             >Breakthrough tracker ↗</a
+          ><a href="https://moissanite-labs.github.io/stack/">Stack Explorer ↗</a
           ><a href="../research/">Lab research ↗</a>
         </div>
         <p class="source-note">
-          All thirteen repositories are public and Apache-2.0 or MIT, except
-          <code>ml-os</code>, whose license is not yet asserted. Repository
-          descriptions and current releases take precedence over this summary.
+          All thirteen manifest repositories, plus the Stack umbrella, are
+          public and Apache-2.0 or MIT. In December several were renamed (for
+          example <code>silistack</code> to <code>stack</code>,
+          <code>siliquant</code> to <code>quant</code>); the old addresses
+          redirect. Repository descriptions and current releases take
+          precedence over this summary.
         </p>
       </section>
 
@@ -314,14 +321,16 @@
         </div>
         <p class="stack-intro">
           The runtime layer publishes quantized checkpoints through the
-          Best in Class (Custom Stack) collection. Versions move quickly in these
-          repositories; the links below follow the releases currently named in
-          the project READMEs rather than the older mapping in the manifest.
+          Best in Class (Custom Stack) collection, formerly Quant
+          Flagships. Versions move quickly in these repositories and model
+          names on Hugging Face have changed; the links below follow the
+          releases named in the project READMEs, the manifest still pins
+          older ones, and the collection holds newer ones.
         </p>
         <div class="flagship-grid">
           <article class="flagship">
             <h3><a href="https://github.com/Moissanite-Labs/qwen">Qwen ↗</a></h3>
-            <p>Qwen-based dense runtime. The repository describes a 3.0 release with compressed KV and a bare-metal sm_86 engine.</p>
+            <p>Qwen-based dense runtime. The repository describes a 3.0 release with compressed KV and a bare-metal sm_86 engine. December added SiliQwen-4-35B-A3B-8GB-B2-Pro: a 14.67 GiB archive with 7.16 GiB peak VRAM on an 8 GiB laptop GPU, WikiText-2 perplexity 10.700 against 10.339 for the BF16 teacher. Its public reference engine decodes at only 0.15 tok/s; fused kernels are the next stage.</p>
             <div class="document-links">
               <a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Instruct-Ternary-MXFP8-KVCache-Hadamard-mlabs">Qwen2.5-1.5B release ↗</a>
             </div>
@@ -335,23 +344,35 @@
           </article>
           <article class="flagship">
             <h3><a href="https://github.com/Moissanite-Labs/qing">Qing ↗</a></h3>
-            <p>Hybrid GPU and AVX-512 runtime for an Inkling-based MoE model, with a 2.0 release and a compact roadmap.</p>
+            <p>Hybrid GPU and AVX-512 runtime for an Inkling-based MoE model, with a 2.0 release and a compact roadmap. Its Hugging Face releases now carry the SilInkling name.</p>
             <div class="document-links">
               <a href="https://huggingface.co/ahrazzle/Inkling-2-Mini-A16-BlockH4-KVQuant-HadamardRot-CUDA-sm86-v2-mlabs">Inkling-2-Mini release ↗</a>
             </div>
           </article>
           <article class="flagship">
             <h3><a href="https://github.com/Moissanite-Labs/holosphere">HoloSphere ↗</a></h3>
-            <p>From-scratch geometric model published alongside Lean proofs and kernel receipts. The repository describes HoloSphere-V6.</p>
+            <p>From-scratch geometric model published alongside Lean proofs and kernel receipts. The repository describes SiliSphere 2.0 / V6.</p>
             <div class="document-links">
               <a href="https://huggingface.co/ahrazzle/Holosphere-v6-Quaternion-Cayley-SECDED-mlabs">HoloSphere-V6 release ↗</a>
+            </div>
+          </article>
+          <article class="flagship">
+            <h3><a href="https://moissanite-labs.github.io/vertical/">SiliGoedel-V3 ↗</a></h3>
+            <p>A 27B Lean 4 theorem prover packed to 7.92 GiB and run on the sili-vertical runtime on an 8 GiB laptop GPU at 5.1–5.5 tok/s. It passes 3 of 6 test theorems; the BF16 teacher passes 4 of 6. Six further v2 packs are unverified until their runtime stage.</p>
+            <p>SiliGoedel-V3.2 is a public research checkpoint with LoRA training masked to proof tokens and Schmitt loop control. On 80 held-out theorems its first-attempt pass rate rose from 8 to 19 against V3.1, but it passes 2 of the 6 small test theorems; its study is still under review. An earlier unmasked trial failed its gate, and a separate sleep-consolidation variant was not promoted. It is not a sleep-consolidation release.</p>
+            <div class="document-links">
+              <a href="https://moissanite-labs.github.io/vertical/">sili-vertical ↗</a
+              ><a href="https://huggingface.co/ahrazzle/SiliGoedel-V3.2">SiliGoedel-V3.2 ↗</a>
             </div>
           </article>
         </div>
         <div class="document-links surface-links">
           <a
             href="https://huggingface.co/collections/ahrazzle/best-in-class-custom-stack-6b09fd348ec8b911eb469008"
-            >Best in Class (Custom Stack) collection ↗</a
+            >Best in Class (Custom Stack) ↗</a
+          ><a
+            href="https://huggingface.co/collections/ahrazzle/best-in-class-standard-stack-6b060e6988afd65942cd7768"
+            >Best in Class (Standard Stack) ↗</a
           >
         </div>
       </section>
@@ -369,6 +390,7 @@
         </p>
         <pre class="commands"><code>git clone https://github.com/Moissanite-Labs/stack.git
 cd stack
+python3 -m pip install --no-build-isolation --no-deps -e .
 
 silistack doctor --json
 silistack plan --model siliqwen --json
@@ -378,9 +400,11 @@ make test-3mode   # isolated CPU parity: -I -B, -I -O -B, -I -B -W error</code><
         <div class="callout">
           <strong>What the checks cover.</strong> CI reproduces the pure-CPU,
           C++/header, parity, and hygiene suites. GPU timing, SASS audits, and
-          quality receipts in the component repositories come from author-local
-          runs on an uncontrolled laptop; they are published with verdict files
-          and are not independently reproduced in CI. Throughput figures carry
+          quality receipts in the component repositories come mostly from
+          author-local runs on an uncontrolled laptop; some December studies
+          also used single runs on rented cloud GPUs (H200, A100, L4, RTX PRO
+          4500). They are published with verdict files and are not
+          independently reproduced in CI. Throughput figures carry
           an <code>UNCONTROLLED_LAPTOP_NOT_CLAIMED</code> boundary, and power or
           energy-efficiency figures are withheld until a controlled rerun.
         </div>
@@ -431,8 +455,9 @@ make test-3mode   # isolated CPU parity: -I -B, -I -O -B, -I -B -W error</code><
             <span>05 / STATUS</span>
             <h3>Moving quickly.</h3>
             <p>
-              These repositories were created in November 2026 and are under
-              active development. Repository READMEs and receipts are the
+              These repositories were created in November 2026, renamed and
+              partly consolidated in December 2026, and are under active
+              development. Repository READMEs and receipts are the
               current record; this page is a snapshot.
             </p>
           </article>
@@ -448,7 +473,7 @@ make test-3mode   # isolated CPU parity: -I -B, -I -O -B, -I -B -W error</code><
           </article>
         </div>
         <p class="source-note">
-          Catalog snapshot: <time datetime="2026-12-02">2 December 2026</time>.
+          Catalog snapshot: <time datetime="2026-12-21">21 December 2026</time>.
           See the
           <a href="https://github.com/Moissanite-Labs/stack">Stack repository</a>
           and each project's documentation for current details.
