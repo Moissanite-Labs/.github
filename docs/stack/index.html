@@ -415,13 +415,14 @@
           <h2 id="verify-title">Check it<br /><span>yourself.</span></h2>
         </div>
         <p class="stack-intro">
-          The umbrella CLI uses only the Python standard library. It checks the
-          manifest for acyclicity and pinned commits, plans a build path for a
-          chosen model, emits a deterministic clone-and-checkout script, and
-          inspects host tooling.
+          The Stack CLI checks the pins and dependency order, inspects local
+          tools and prints a checkout plan. Use a clean clone and an active
+          Python 3.11+ environment outside it with setuptools 77 or later.
+          The tests reject Python bytecode caches in the checkout.
         </p>
         <pre class="commands"><code>git clone https://github.com/Moissanite-Labs/stack.git
 cd stack
+export PYTHONDONTWRITEBYTECODE=1
 python3 -m pip install --no-build-isolation --no-deps -e .
 
 silistack doctor --json
