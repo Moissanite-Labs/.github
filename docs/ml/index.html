@@ -106,7 +106,9 @@
           <div class="map-rail">
             <a href="#research">Communication &amp; cognition ↓</a
             ><a href="#exo">Device reach ↓</a
-            ><a href="https://w3ft.org">Weft / research ↗</a>
+            ><a href="#papers">Model research ↓</a
+            ><a href="../stack/">Stack / models ↗</a
+            ><a href="https://siliconcordat.org/weft/">Weft / research ↗</a>
           </div>
           <figcaption>
             This map shows intended relationships, not a fully integrated platform.
@@ -149,7 +151,7 @@
             <p class="project-tagline">Preferences that can travel with you.</p>
           </div>
           <div class="project-detail">
-            <p>Portable preferences under user control; cross-harness goals remain open.</p>
+            <p>A specification and reference server let people manage preferences. Portability across tools remains a goal.</p>
             <a class="text-link" href="https://github.com/Moissanite-Labs/ethos"
               >Explore Ethos <span aria-hidden="true">↗</span></a
             >
@@ -209,7 +211,7 @@
             <p class="project-tagline">Keep the history. Carry the agreement.</p>
           </div>
           <div class="project-detail">
-            <p>Portable cooperation records; not a legal or payments layer on its own.</p>
+            <p>Synmerit uses the Koinos protocol to record contributions and consent. It cannot confer legal rights or move money.</p>
             <a class="text-link" href="https://github.com/Moissanite-Labs/synmerit"
               >Explore Synmerit <span aria-hidden="true">↗</span></a
             >
@@ -221,17 +223,17 @@
           </div>
           <div class="project-main">
             <h3 id="weft-title">
-              <a href="https://w3ft.org">Weft <span aria-hidden="true">↗</span></a>
+              <a href="https://siliconcordat.org/weft/">Weft <span aria-hidden="true">↗</span></a>
             </h3>
             <p class="project-tagline">Change a model, within bounds you can check.</p>
           </div>
           <div class="project-detail">
             <p>
-              Early research on checkable model adaptation. Core runtime components
-              run and are tested in CI. Served at siliconcordat.com/weft; w3ft.org
-              redirects there.
+              The runtime checks how far a model’s weights move and how much
+              budget remains. The first transfer test was inconclusive because
+              the receiving model already knew the task.
             </p>
-            <a class="text-link" href="https://w3ft.org"
+            <a class="text-link" href="https://siliconcordat.org/weft/"
               >Visit Weft <span aria-hidden="true">↗</span></a
             >
           </div>
@@ -254,17 +256,19 @@
         </article>
         <article class="research-block" id="papers" aria-labelledby="papers-title">
           <div>
-            <span class="eyebrow">New / Research preprints</span>
+            <span class="eyebrow">December research</span>
             <h3 id="papers-title">Interpretability, diffusion &amp; refinement.</h3>
           </div>
           <div>
             <p>
-              Transverse Interp, Diffusion and Hone publish repository preprints and
-              preregistered pilots with negative results included. Not peer-reviewed;
-              most evidence is synthetic or single-host.
+              Interp studies transformer circuits. Diffusion tests when a sampler
+              should revisit a choice. Hone explores how much computation to
+              spend on refinement. These are preprints and small experiments,
+              with missed targets recorded alongside the results.
             </p>
             <div class="document-links">
-              <a href="https://moissanite-labs.github.io/interp/paper/">Papers ↗</a
+              <a href="../research/#model-studies">Study records ↗</a
+              ><a href="https://moissanite-labs.github.io/interp/paper/">Preprints ↗</a
               ><a href="https://moissanite-labs.github.io/interp/">Transverse Interp ↗</a
               ><a href="https://moissanite-labs.github.io/diffusion/">Diffusion ↗</a
               ><a href="https://moissanite-labs.github.io/hone/">Hone ↗</a>
@@ -273,16 +277,15 @@
         </article>
         <article class="research-block" id="silistack" aria-labelledby="silistack-title">
           <div>
-            <span class="eyebrow">New / Open LLM stack</span>
+            <span class="eyebrow">Stack / Open language models</span>
             <h3 id="silistack-title">Stack: eight layers.</h3>
           </div>
           <div>
             <p>
-              Thirteen public repositories catalogued in a pinned manifest with
-              a dependency planner and clone-plan CLI. Published model releases
-              sit alongside formal proofs and bare-metal kernels. It is a
-              research track with disclosed misses and withheld power claims,
-              not a shipped integrated platform.
+              Stack plans builds from thirteen pinned repositories. Quant
+              publishes compressed models. Kernels measures individual operations
+              on specific hardware. The catalog separates releases from ongoing
+              studies and identifies the limits of each test.
             </p>
             <div class="document-links">
               <a href="../stack/">Open the catalog ↗</a
@@ -306,6 +309,12 @@
         </div>
         <aside class="wider-work" aria-labelledby="wider-title">
           <h3 id="wider-title">Connected to a wider practice.</h3>
+          <p>
+            The <a href="https://github.com/siliconcordat">Siliconcordat organization ↗</a>
+            develops its own tool broker, agent harness, Linux isolation layer
+            and model adapters. Its Exo and Weft projects are distinct from
+            those at Moissanite Labs. Its Loom hardware work is theoretical.
+          </p>
           <div class="wider-grid">
             <a href="https://digital.askaconsult.com/"
               ><strong>ASKA Digital ↗</strong
@@ -320,9 +329,9 @@
           </div>
         </aside>
         <p class="source-note">
-          Snapshot: <time datetime="2026-12-21">21 December 2026</time>,
+          Snapshot: <time datetime="2026-12-26">26 December 2026</time>,
           including the <a href="../stack/">Stack catalog</a>.
-          <a href="../#principles">Siliconcordat principles on the lab site ↗</a>
+          <a href="../#principles">Siliconcordat principles ↗</a>
         </p>
       </section>
     </main>

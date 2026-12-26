@@ -11,10 +11,11 @@
   --good: #8fcfa8;
   --bad: #e39a8f;
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif, "DejaVu Sans";
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--paper); font: 15px/1.62 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--paper); }
@@ -70,7 +71,7 @@ main.hub { max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 56p
 .card h3 a { color: var(--paper); } .card h3 a:hover { color: var(--accent); } .card h3 a span { color: var(--accent); font-size: 18px; }
 .card p { color: var(--dim); margin: 0 0 14px; max-width: 520px; }
 .card .links { font: 11px var(--mono); letter-spacing: 0.055em; display: flex; gap: 22px; flex-wrap: wrap; }
-.held { margin-top: 64px; }
+.held, .model-studies { margin-top: 64px; }
 .held p { color: var(--dim); max-width: 760px; }
 .held .tablewrap { overflow-x: auto; }
 .held table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; margin-top: 14px; }

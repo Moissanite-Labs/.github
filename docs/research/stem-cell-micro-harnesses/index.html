@@ -25,7 +25,7 @@ This is Report 1 as written on 2026-11-09, with private paths, names and interna
 <ol>
 <li>A scoring fault was found afterwards. The score reader took the last number from standard output and standard error together, so a runtime warning line was once read as a score. Taking out the one false improvement moves run b5 from 12.82 to 11.97 kept improvements per 100 calls, and the correlation in finding (3) from 0.99 to 0.986. The Fable against Argon comparison stays undetectable under every correction (Welch t between 0.29 and 0.70).</li>
 <li>Section 5 says the embedding permutation tests shuffle whole runs. The code shuffles single variants, as section 6.6 describes. Read those p values as upper bounds on the evidence, because variants from one run are not independent.</li>
-<li>The registered tests that followed are kept in their own records: <a href="https://github.com/Moissanite-Labs/weft/pull/101">E07</a> and <a href="https://github.com/Moissanite-Labs/weft/pull/107">the laws record, E11 to L1</a>. Both are under review. Several guesses there missed, and the records say so.</li>
+<li>The registered tests that followed are kept in their own records: <a href="https://github.com/Moissanite-Labs/weft-loom/tree/main/experiments/E07/razi-cells-2026-11">E07</a> and <a href="https://github.com/Moissanite-Labs/weft-loom/tree/main/experiments/razi-cells-laws-2026-11">the laws record, E11 to L1</a>. Both records have merged. They include the predictions that failed.</li>
 </ol></div>
 <div class="abstract"><b>Abstract.</b>
 We built "stem cells": small agent harnesses that each start from a written NEED and an empty folder.
@@ -449,7 +449,7 @@ The serialized bench is the only real CPU consumer. A 64 GB M1 has headroom for 
 <h2 id="repro">13. Reproducibility, data dictionary and timeline</h2>
 <h3>13.1 Files</h3>
 <ul>
-<li>Code and data: published as the E07 record in the Weft repository, under <code>docs/program/experiments/E07/razi-cells-2026-11/</code> (<code>code/</code>: <code>cell.py</code>, <code>colony.py</code>, <code>embed.py</code>, <code>perm.py</code>; <code>data/</code>: run summaries for g3, g4 and b5 to b11). <a href="https://github.com/Moissanite-Labs/weft/pull/101">Record, under review</a>.</li>
+<li>Code and data: the E07 record now lives in <code>weft-loom/experiments/E07/razi-cells-2026-11/</code> (<code>code/</code>: <code>cell.py</code>, <code>colony.py</code>, <code>embed.py</code>, <code>perm.py</code>; <code>data/</code>: run summaries for g3, g4 and b5 to b11). <a href="https://github.com/Moissanite-Labs/weft-loom/tree/main/experiments/E07/razi-cells-2026-11">Open the E07 record</a>.</li>
 <li>Logs: <code>exp/TESTS.md</code> (dated results), <code>exp/IDEAS.md</code> (idea log A, R, E, F), this report (<code>REPORT.html</code>; version 1 kept as <code>REPORT_v1.html</code>).</li>
 <li>Toolchain: Lean 4.35, Bend 0.2.38, HVM 2.0.22 (Bend smoke test returned 499,500 on both runtimes), Ollama with nomic-embed-text.</li>
 </ul>
